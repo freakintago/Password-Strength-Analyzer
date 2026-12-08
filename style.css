@@ -1,5 +1,5 @@
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
-:root{color-scheme:dark;font-family:'DM Sans',system-ui,sans-serif;background:#08111f;color:#edf5ff;font-synthesis:none;text-rendering:optimizeLegibility;--muted:#91a3bb;--line:rgba(148,177,211,.18);--mint:#55e0c1;--blue:#5d9cff}
+:root{color-scheme:dark;font-family:'DM Sans',system-ui,sans-serif;background:#08111f;color:#edf5ff;font-synthesis:none;--muted:#91a3bb;--line:rgba(148,177,211,.18);--mint:#55e0c1;--blue:#5d9cff}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{min-height:100vh;margin:0;padding:34px 20px 26px;overflow-x:hidden;background:radial-gradient(ellipse at 12% 8%,rgba(34,104,173,.2),transparent 38%),radial-gradient(ellipse at 90% 65%,rgba(24,184,153,.1),transparent 35%),#08111f}
