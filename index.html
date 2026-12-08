@@ -1,43 +1,68 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Password Strength Analyzer</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="Check password quality locally with a private, browser-based password strength analyzer.">
+  <title>Password Strength Analyzer</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
 </head>
 <body>
-    <div class="container">
-        <h1>Password Strength Analyzer</h1>
-        <p>Check how strong your password is</p>
+  <main class="app-card">
+    <header class="header">
+      <div class="brand-mark" aria-hidden="true">盾</div>
+      <p class="eyebrow">PERSONAL SECURITY TOOL</p>
+      <h1>Password Strength Analyzer</h1>
+      <p class="subtitle">Understand your password quality and learn how to improve it.</p>
+    </header>
 
-        <div class="input-box">
-            <input
-                type="password"
-                id="password"
-                placeholder="Enter your password"
-                autocomplete="new-password"
-            >
-            <button id="toggle" type="button">Show</button>
-        </div>
+    <section class="analyzer" aria-label="Password analyzer">
+      <label for="password">Your password</label>
+      <div class="input-wrap">
+        <input id="password" type="password" placeholder="Enter a sample password"
+          autocomplete="off" autocapitalize="off" spellcheck="false"
+          aria-describedby="privacy-note">
+        <button id="toggle" class="text-button" type="button"
+          aria-label="Show password" aria-pressed="false">Show</button>
+      </div>
+      <p id="privacy-note" class="privacy-note"><span aria-hidden="true">🔒</span> Your password is checked in this browser and is never sent or saved.</p>
 
-        <div class="strength-bar">
-            <div id="strength-fill"></div>
-        </div>
+      <div class="meter-heading">
+        <span>Strength estimate</span>
+        <strong id="strength-text" aria-live="polite">Not checked</strong>
+      </div>
+      <div class="strength-track" role="progressbar" aria-label="Password strength"
+        aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="strength-meter">
+        <div id="strength-fill" class="strength-fill"></div>
+      </div>
 
-        <h3 id="strength-text">Strength: Not checked</h3>
+      <div class="checks-heading">
+        <h2>Security checklist</h2>
+        <span id="checks-count">0 of 5</span>
+      </div>
+      <ul class="checks">
+        <li id="length" class="check"><span class="check-icon" aria-hidden="true">○</span> At least 12 characters</li>
+        <li id="uppercase" class="check"><span class="check-icon" aria-hidden="true">○</span> Uppercase letter (A–Z)</li>
+        <li id="lowercase" class="check"><span class="check-icon" aria-hidden="true">○</span> Lowercase letter (a–z)</li>
+        <li id="number" class="check"><span class="check-icon" aria-hidden="true">○</span> Number (0–9)</li>
+        <li id="symbol" class="check"><span class="check-icon" aria-hidden="true">○</span> Special character</li>
+      </ul>
 
-        <div class="results">
-            <p id="length">✗ At least 12 characters</p>
-            <p id="uppercase">✗ Uppercase letter (A-Z)</p>
-            <p id="lowercase">✗ Lowercase letter (a-z)</p>
-            <p id="number">✗ Number (0-9)</p>
-            <p id="symbol">✗ Special character (!@#$)</p>
-        </div>
+      <div class="feedback" aria-live="polite">
+        <strong id="message-title">Ready when you are</strong>
+        <p id="message">Enter a sample password to see its estimated strength.</p>
+      </div>
+      <div class="actions">
+        <button id="clear" class="secondary-button" type="button">Clear</button>
+      </div>
+    </section>
 
-        <p id="message">Enter a password to begin.</p>
-    </div>
-
-    <script src="script.js"></script>
+    <footer>
+      <p>Tip: Long, unique passphrases are easier to remember and generally harder to guess.</p>
+      <p class="disclaimer">This is an educational estimate, not a guarantee of password security.</p>
+    </footer>
+  </main>
 </body>
 </html>
