@@ -35,7 +35,7 @@ function analyzePassword(value) {
   if (/(.)\1{3,}/.test(value)) score -= 1;
   if (/^(password|qwerty|letmein|welcome|admin|123456)/i.test(value)) score = 0;
 
-  return { results, passed, score: Math.max(0, Math.min(score, 6)) };
+  return { results, passed, score: Math.max(0, Math.min(score, 5)) };
 }
 
 function render() {
