@@ -3,45 +3,53 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#101827">
-  <meta name="description" content="Check password quality locally with a private, browser-based password strength analyzer.">
-  <title>Password Strength Analyzer</title>
+  <meta name="theme-color" content="#08111f">
+  <meta name="description" content="A privacy-first password strength analyzer with live feedback, security guidance and a responsive interface.">
+  <title>Password Strength Analyzer | Secure Your Digital Life</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
 </head>
 <body>
-  <main class="app-card">
-    <header class="header">
-      <div class="brand-mark" aria-hidden="true">盾</div>
-      <p class="eyebrow">PERSONAL SECURITY TOOL</p>
-      <h1>Password Strength Analyzer</h1>
-      <p class="subtitle">Understand your password quality and learn how to improve it.</p>
-    </header>
+  <div class="ambient ambient-one" aria-hidden="true"></div>
+  <div class="ambient ambient-two" aria-hidden="true"></div>
+  <main class="page-shell">
+    <section class="hero" aria-labelledby="page-title">
+      <div class="hero-copy">
+        <span class="status-pill"><span class="status-dot"></span> PRIVACY-FIRST SECURITY TOOL</span>
+        <p class="eyebrow">YOUR FIRST LINE OF DEFENSE</p>
+        <h1 id="page-title">Build stronger<br><span>digital habits.</span></h1>
+        <p class="hero-description">Evaluate password quality in real time, understand the fundamentals, and keep your input private.</p>
+        <a class="hero-link" href="#analyzer">Analyze a sample password <span aria-hidden="true">↓</span></a>
+      </div>
+      <div class="hero-art">
+        <img src="assets/security-banner.svg" alt="Animated shield and digital security illustration" width="620" height="360">
+      </div>
+    </section>
 
-    <section class="analyzer" aria-label="Password analyzer">
-      <label for="password">Your password</label>
+    <section class="app-card" id="analyzer" aria-label="Password analyzer">
+      <header class="card-header">
+        <div class="card-icon" aria-hidden="true">✳</div>
+        <div><p class="eyebrow">LIVE ANALYSIS</p><h2>Password Strength Analyzer</h2></div>
+        <span class="local-badge">Runs locally</span>
+      </header>
+
+      <label for="password">Enter a sample password</label>
       <div class="input-wrap">
-        <input id="password" type="password" placeholder="Enter a sample password"
+        <input id="password" type="password" placeholder="Type a sample password"
           autocomplete="off" autocapitalize="off" spellcheck="false"
           aria-describedby="privacy-note">
-        <button id="toggle" class="text-button" type="button"
-          aria-label="Show password" aria-pressed="false">Show</button>
+        <button id="toggle" class="text-button" type="button" aria-label="Show password" aria-pressed="false">Show</button>
       </div>
-      <p id="privacy-note" class="privacy-note"><span aria-hidden="true">🔒</span> Your password is checked in this browser and is never sent or saved.</p>
+      <p id="privacy-note" class="privacy-note"><span aria-hidden="true">🔒</span> Your input stays in this browser. It is not transmitted or stored.</p>
 
-      <div class="meter-heading">
-        <span>Strength estimate</span>
-        <strong id="strength-text" aria-live="polite">Not checked</strong>
-      </div>
-      <div class="strength-track" role="progressbar" aria-label="Password strength"
-        aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="strength-meter">
+      <div class="meter-heading"><span>Estimated strength</span><strong id="strength-text" aria-live="polite">Not checked</strong></div>
+      <div class="strength-track" role="progressbar" aria-label="Estimated password strength" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="strength-meter">
         <div id="strength-fill" class="strength-fill"></div>
       </div>
+      <div class="meter-scale"><span>Needs work</span><span>Excellent</span></div>
 
-      <div class="checks-heading">
-        <h2>Security checklist</h2>
-        <span id="checks-count">0 of 5</span>
-      </div>
+      <div class="checks-heading"><h3>Security checklist</h3><span id="checks-count">0 / 5 complete</span></div>
       <ul class="checks">
         <li id="length" class="check"><span class="check-icon" aria-hidden="true">○</span> At least 12 characters</li>
         <li id="uppercase" class="check"><span class="check-icon" aria-hidden="true">○</span> Uppercase letter (A–Z)</li>
@@ -50,18 +58,20 @@
         <li id="symbol" class="check"><span class="check-icon" aria-hidden="true">○</span> Special character</li>
       </ul>
 
-      <div class="feedback" aria-live="polite">
-        <strong id="message-title">Ready when you are</strong>
-        <p id="message">Enter a sample password to see its estimated strength.</p>
-      </div>
-      <div class="actions">
-        <button id="clear" class="secondary-button" type="button">Clear</button>
-      </div>
+      <div class="feedback" aria-live="polite"><span class="feedback-spark" aria-hidden="true">✦</span><div><strong id="message-title">Ready when you are</strong><p id="message">Enter a sample password to see its estimated strength.</p></div></div>
+      <div class="actions"><button id="clear" class="secondary-button" type="button">Clear input</button></div>
     </section>
 
-    <footer>
-      <p>Tip: Long, unique passphrases are easier to remember and generally harder to guess.</p>
-      <p class="disclaimer">This is an educational estimate, not a guarantee of password security.</p>
+    <section class="learning-grid" aria-label="Password security guidance">
+      <article class="info-card"><span class="info-number">01</span><h3>Prioritize length</h3><p>Long passphrases made from unrelated words can be easier to remember and harder to guess.</p></article>
+      <article class="info-card"><span class="info-number">02</span><h3>Stay unique</h3><p>Use a different password for every account. A password manager can help you manage them.</p></article>
+      <article class="info-card"><span class="info-number">03</span><h3>Add another layer</h3><p>Enable multi-factor authentication wherever it is available to reduce account risk.</p></article>
+    </section>
+
+    <footer class="site-footer">
+      <p><span class="footer-mark">◆</span> Built for learning. Designed with privacy in mind.</p>
+      <p class="disclaimer">Educational estimator only — not a guarantee of password security. Never enter a real account password into a demo tool.</p>
+      <a href="https://github.com/freakintago/Password-Strength-Analyzer" target="_blank" rel="noopener noreferrer">Explore the source on GitHub ↗</a>
     </footer>
   </main>
 </body>
