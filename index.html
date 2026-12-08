@@ -27,12 +27,14 @@
       </div>
     </section>
 
-    <section class="app-card" id="analyzer" aria-label="Password analyzer">
+    <section class="app-card" id="analyzer" aria-labelledby="analyzer-title">
       <header class="card-header">
         <div class="card-icon" aria-hidden="true">✳</div>
-        <div><p class="eyebrow">LIVE ANALYSIS</p><h2>Password Strength Analyzer</h2></div>
+        <div><p class="eyebrow">LIVE ANALYSIS</p><h2 id="analyzer-title">Password Strength Analyzer</h2></div>
         <span class="local-badge">Runs locally</span>
       </header>
+
+      <noscript><p class="privacy-note">JavaScript is required for the live password analysis. Enable JavaScript and reload this page.</p></noscript>
 
       <label for="password">Enter a sample password</label>
       <div class="input-wrap">
@@ -49,7 +51,7 @@
       </div>
       <div class="meter-scale"><span>Needs work</span><span>Excellent</span></div>
 
-      <div class="checks-heading"><h3>Security checklist</h3><span id="checks-count">0 / 5 complete</span></div>
+      <div class="checks-heading"><h3>Security checklist</h3><span id="checks-count">0 of 5</span></div>
       <ul class="checks">
         <li id="length" class="check"><span class="check-icon" aria-hidden="true">○</span> At least 12 characters</li>
         <li id="uppercase" class="check"><span class="check-icon" aria-hidden="true">○</span> Uppercase letter (A–Z)</li>
